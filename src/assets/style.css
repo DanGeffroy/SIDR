@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #D6E8D8;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f6f8;
+  --bg-card-solid: #ffffff;
+  --bg-card-charcoal: #1A1A1A;
+  --bg-card-mint: #7EE88C;
+  --bg-card-lavender: #C4B2F8;
+  --bg-card-grey: #f0f0f5;
+  --accent-mint: #4EB85A;
+  --accent-lavender: #9B86E2;
+  --accent-blue: #5b8def;
+  --text-primary: #1A1A1A;
+  --text-secondary: #5a5f7a;
+  --text-muted: #8C8C8C;
+  --text-on-dark: #ffffff;
+  --border: rgba(0, 0, 0, 0.06);
+  --border-hover: rgba(0, 0, 0, 0.12);
+  --shadow: rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide number input spin buttons */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Tabular numbers for counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card base effect */
+.glass-card {
+  background: var(--bg-card);
+  border: none;
+  box-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.06),
+    0 1px 6px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.glass-card:hover {
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.1),
+    0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Card variant backgrounds */
+.card-charcoal {
+  background: var(--bg-card-charcoal) !important;
+  color: var(--text-on-dark);
+  border: none;
+}
+
+.card-charcoal .text-text-primary {
+  color: var(--text-on-dark) !important;
+}
+
+.card-charcoal .text-text-muted {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.card-mint {
+  background: var(--bg-card-mint) !important;
+  border: none;
+}
+
+.card-lavender {
+  background: var(--bg-card-lavender) !important;
+  border: none;
+}
+
+.card-grey {
+  background: var(--bg-card-grey) !important;
+}
+
+/* Markdown body styles */
+.markdown-body {
+  line-height: 1.7;
+}
+
+.markdown-body h1 {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 0.6em 0 0.3em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3em;
+}
+
+.markdown-body h2 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin: 0.5em 0 0.25em;
+  color: var(--text-primary);
+}
+
+.markdown-body h3 {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin: 0.4em 0 0.2em;
+  color: var(--text-primary);
+}
+
+.markdown-body p {
+  margin: 0.4em 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.3em 0;
+  padding-left: 1.5em;
+}
+
+.markdown-body li {
+  margin: 0.15em 0;
+}
+
+.markdown-body code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: var(--accent-mint);
+}
+
+.markdown-body pre {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+.markdown-body blockquote {
+  border-left: 3px solid var(--accent-mint);
+  margin: 0.5em 0;
+  padding: 0.3em 0.8em;
+  color: var(--text-secondary);
+  background: rgba(46, 196, 160, 0.06);
+  border-radius: 0 6px 6px 0;
+}
+
+.markdown-body a {
+  color: var(--accent-mint);
+  text-decoration: none;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.markdown-body strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.8em 0;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border);
+  padding: 0.4em 0.6em;
+  font-size: 0.88em;
+}
+
+.markdown-body th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+}
+
+.markdown-body input[type="checkbox"] {
+  margin-right: 0.4em;
+  accent-color: var(--accent-mint);
+}
+
+/* Confetti animation for hydration */
+@keyframes confetti-burst {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.confetti-burst {
+  animation: confetti-burst 0.8s ease-out forwards;
+}
+
+/* Glow effect for coffee limit */
+@keyframes subtle-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px var(--accent-lavender));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px var(--accent-lavender));
+  }
+}
+
+.glow-warning {
+  animation: subtle-glow 2s ease-in-out infinite;
+}
+
+/* Slide transition for settings panel */
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
+}
